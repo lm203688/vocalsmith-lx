@@ -1,7 +1,7 @@
 # VocalSmith — Social share & comparison
 
 ## Share line
-VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.
+VocalSmith: BYOK TTS voice-over workbench, $19 once, local-first.
 
 ## VocalSmith vs TTS SaaS
 
@@ -12,7 +12,7 @@ VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.
 | Access | No account needed | Per-user cloud account required |
 
 ## Facts
-- Storage: 100% on-device (IndexedDB), zero upload
+- Storage: Local by default (IndexedDB)
 - AI: Bring-your-own-key TTS (ElevenLabs / OpenAI) — we are not in the middle
 - Export: Audio script + per-segment timing
 - Price: $19 one-time (Pro); Free tier with soft monthly limits
@@ -21,5 +21,5 @@ VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.
 ## FAQ
 - **Does it clone voices?** No. v1 does not do voice cloning — it is legally sensitive and out of scope.
 - **What if a provider endpoint is blocked in my browser?** VocalSmith degrades honestly: it saves the audio script with per-segment timing and links you to the provider console for a manual pass. No audio is invented.
-- **Where are my scripts stored?** On your device in IndexedDB. Nothing is uploaded and your scripts never leave your device.
+- **Where are my scripts stored?** On your device in IndexedDB. Nothing is uploaded to us; TTS sends only the current script from your browser to your provider.
 - **What does Pro cost?** $19 one-time, no subscription.
