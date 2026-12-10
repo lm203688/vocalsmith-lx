@@ -22,7 +22,7 @@
 ```
 
 ## Social share
-VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.
+VocalSmith: BYOK TTS voice-over workbench, $19 once, local-first.
 
 ## Differentiator
 One-time price + BYOK TTS (ElevenLabs/OpenAI) + honest degradation when a browser cannot reach a provider.
