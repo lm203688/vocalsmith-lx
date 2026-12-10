@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Turn a script into voice-over audio with your own TTS key (ElevenLabs or OpenAI). Split the script into segments, adjust speed, and export the audio script. No servers, no accounts, no telemetry." />
+  <title>VocalSmith — BYOK TTS voice-over workbench</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>VocalSmith</h1>
+        <p class="tagline">BYOK TTS voice-over workbench</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">VocalSmith — BYOK TTS voice-over workbench. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "VocalSmith",
+  "modules": [
+    "db",
+    "stats",
+    "csv-export",
+    "settings",
+    "limit",
+    "vocal"
+  ],
+  "primaryTab": "vocal",
+  "modulesCfg": {
+    "db": {
+      "name": "vocalsmith",
+      "version": 1,
+      "stores": [
+        {
+          "name": "scripts",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "provider", "keyPath": "provider" },
+            { "name": "createdAt", "keyPath": "createdAt" }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "scripts",
+      "metrics": [
+        { "key": "count", "label": "Scripts", "op": "count" },
+        { "key": "seconds", "label": "Audio seconds", "op": "sum", "field": "durationSec" },
+        { "key": "avg", "label": "Avg seconds", "op": "avg", "field": "durationSec" }
+      ],
+      "table": { "title": "By provider", "columns": ["Provider", "Scripts"], "rows": "cat", "groupBy": "provider", "sumField": "id" }
+    },
+    "csv-export": {
+      "columns": ["title", "provider", "voice", "status", "durationSec", "createdAt"],
+      "source": "scripts",
+      "fileName": "vocalsmith-scripts.csv",
+      "jsonFileName": "vocalsmith-scripts.json"
+    },
+    "settings": {
+      "storageKey": "vocalsmith_ai_key",
+      "providers": [
+        { "id": "elevenlabs", "label": "ElevenLabs", "supported": true },
+        { "id": "openai", "label": "OpenAI TTS", "supported": true }
+      ]
+    },
+    "limit": { "prefix": "vocalsmith_ai_", "max": 20 }
+  },
+  "ai": {
+    "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
+    "required": ["reply"],
+    "mock": null
+  },
+  "about": {
+    "name": "VocalSmith",
+    "body": "<p>VocalSmith is a local voice-over workbench. Paste a script, pick a TTS provider (ElevenLabs or OpenAI) and a voice with your own API key, and generate audio — or export the audio script with per-segment timing for a manual TTS pass. No servers, no accounts, no telemetry — your scripts stay on your device.</p><h3>AI</h3><p>Voice generation uses a bring-your-own-key model: requests go directly from your browser to the provider you configure. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>If a provider endpoint is unreachable</h3><p>Browser TTS endpoints are often blocked by cross-origin rules. When the call cannot reach the provider, VocalSmith says so and degrades honestly: it saves the audio script (text plus per-segment timing) and links you to the provider's own console for a manual pass. No audio is invented.</p><h3>Limits</h3><p>Free plan allows up to 5 minutes of audio per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 does not do voice cloning. Voice cloning is legally sensitive, so it is out of scope.</p>"
+  },
+  "vendorFsrs": false
+};
+</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

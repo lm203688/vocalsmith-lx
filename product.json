@@ -1,0 +1,53 @@
+{
+  "name": "VocalSmith",
+  "shortName": "VocalSmith",
+  "tagline": "BYOK TTS voice-over workbench",
+  "description": "Turn a script into voice-over audio with your own TTS key (ElevenLabs or OpenAI). Split the script into segments, adjust speed, and export the audio script. No servers, no accounts, no telemetry.",
+  "theme": "#7c3aed",
+  "category": "Productivity",
+  "price": "19",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Audio generation (up to 5 minutes of audio/month)", "aiLimit": "up to 5 minutes of audio per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$19 once" },
+  "features": [
+    "Paste a script and pick a voice (ElevenLabs or OpenAI)",
+    "Bring-your-own-key TTS — requests go straight to the provider",
+    "Per-segment speed and gap timing for a natural read",
+    "Export the audio script with timing notes",
+    "Honest fallback: if a provider endpoint is unreachable, save the script and link to the provider console",
+    "Local IndexedDB history — your scripts never leave your device"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key TTS (ElevenLabs / OpenAI) — we are not in the middle" },
+    { "label": "Export", "value": "Audio script + per-segment timing" },
+    { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "VocalSmith vs TTS SaaS",
+    "headers": ["VocalSmith", "TTS SaaS"],
+    "rows": [
+      ["$19 once", "$20–40+/month (typical subscription)"],
+      ["BYOK TTS, local", "Cloud voice library + hosting"],
+      ["No account needed", "Per-user cloud account required"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it clone voices? ", "a": "No. v1 does not do voice cloning — it is legally sensitive and out of scope." },
+    { "q": "What if a provider endpoint is blocked in my browser?", "a": "VocalSmith degrades honestly: it saves the audio script with per-segment timing and links you to the provider console for a manual pass. No audio is invented." },
+    { "q": "Where are my scripts stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your scripts never leave your device." },
+    { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + BYOK TTS (ElevenLabs/OpenAI) + honest degradation when a browser cannot reach a provider.",
+  "keywords": ["tts", "text to speech", "voice", "voiceover", "narration", "audio", "elevenlabs", "openai", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.",
+  "ai": "Bring-your-own-key TTS (ElevenLabs / OpenAI)",
+  "crossLinks": [
+    { "name": "CourseKit (course slides and quizzes)", "url": "", "note": "link added at release" },
+    { "name": "LocalAudio (audio to text)", "url": "", "note": "link added at release" }
+  ]
+}
