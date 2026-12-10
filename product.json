@@ -17,10 +17,10 @@
     "Per-segment speed and gap timing for a natural read",
     "Export the audio script with timing notes",
     "Honest fallback: if a provider endpoint is unreachable, save the script and link to the provider console",
-    "Local IndexedDB history — your scripts never leave your device"
+    "Local IndexedDB history — your scripts stay local by default"
   ],
   "facts": [
-    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
     { "label": "AI", "value": "Bring-your-own-key TTS (ElevenLabs / OpenAI) — we are not in the middle" },
     { "label": "Export", "value": "Audio script + per-segment timing" },
     { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
@@ -38,13 +38,13 @@
   "faq": [
     { "q": "Does it clone voices? ", "a": "No. v1 does not do voice cloning — it is legally sensitive and out of scope." },
     { "q": "What if a provider endpoint is blocked in my browser?", "a": "VocalSmith degrades honestly: it saves the audio script with per-segment timing and links you to the provider console for a manual pass. No audio is invented." },
-    { "q": "Where are my scripts stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your scripts never leave your device." },
+    { "q": "Where are my scripts stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; TTS sends only the current script from your browser to your provider." },
     { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
   ],
   "differentiator": "One-time price + BYOK TTS (ElevenLabs/OpenAI) + honest degradation when a browser cannot reach a provider.",
   "keywords": ["tts", "text to speech", "voice", "voiceover", "narration", "audio", "elevenlabs", "openai", "local", "privacy"],
   "jsonldType": "SoftwareApplication",
-  "social": "VocalSmith: BYOK TTS voice-over workbench, $19 once, zero upload.",
+  "social": "VocalSmith: BYOK TTS voice-over workbench, $19 once, local-first.",
   "ai": "Bring-your-own-key TTS (ElevenLabs / OpenAI)",
   "crossLinks": [
     { "name": "CourseKit (course slides and quizzes)", "url": "", "note": "link added at release" },
