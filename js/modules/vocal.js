@@ -62,10 +62,10 @@ export function makeVocal(config, ctx) {
     const voice = opts.voice || (PROVIDERS[provider] && PROVIDERS[provider].voices[0]) || 'Rachel';
     const seconds = estimateSec(input.text);
     if (remainingSec() <= 0) {
-      return { ok: false, error: 'Audio limit reached for this month (up to 5 minutes). Pro removes the limit — coming soon.' };
+      return { ok: false, error: 'Audio limit reached for this month (up to 5 minutes). Pro removes the limit.' };
     }
-    if (!genLimit.canUse()) {
-      return { ok: false, error: 'Generation limit reached for this month (up to ' + genLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !genLimit.canUse()) {
+      return { ok: false, error: 'Generation limit reached for this month (up to ' + genLimit.max + '). Pro removes the limit.' };
     }
     if (opts.mock) {
       genLimit.recordUsage(); recordSec(seconds);
@@ -141,7 +141,7 @@ export function makeVocal(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Voice-over workbench</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($19) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($19)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Script</h3>' +
@@ -169,6 +169,8 @@ export function makeVocal(config, ctx) {
         '<div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     let lastSegs = [];
     let lastBlob = null;
     let lastTitle = '';
